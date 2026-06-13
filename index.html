@@ -1,0 +1,1298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Bon Vent – Bar-Café & Restaurant</title>
+  <meta name="description" content="Bon Vent – Mountain restaurant. Homemade Arroz al Horno, charcoal BBQ, and desserts. Open Wed–Sun 11:00–17:00." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --cream:   #f9f4ec;
+      --warm:    #f2e8d5;
+      --rust:    #b94c2a;
+      --rust-dk: #8c3418;
+      --gold:    #c9922a;
+      --charcoal:#2c2420;
+      --stone:   #6b5c4e;
+      --white:   #ffffff;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Lato', sans-serif; background: var(--cream); color: var(--charcoal); line-height: 1.7; }
+
+    /* ── LANG BAR ── */
+    #lang-bar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      display: flex; justify-content: flex-end; align-items: center; gap: 6px;
+      padding: 10px 24px; background: rgba(44,36,32,0.92); backdrop-filter: blur(6px);
+    }
+    #lang-bar span { color: #c8b89a; font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; margin-right: 6px; }
+    .lang-btn {
+      background: none; border: 1px solid #5a4a3a; color: #c8b89a;
+      padding: 4px 10px; border-radius: 3px; font-size: .72rem; letter-spacing: .08em;
+      cursor: pointer; text-transform: uppercase; transition: all .2s;
+    }
+    .lang-btn:hover, .lang-btn.active { background: var(--rust); border-color: var(--rust); color: #fff; }
+
+    /* ── HERO ── */
+    #hero {
+      position: relative; min-height: 100vh; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; text-align: center;
+      overflow: hidden; padding: 80px 24px 60px;
+    }
+    #hero::before {
+      content: ''; position: absolute; inset: 0;
+      background:
+        linear-gradient(to bottom, rgba(28,16,8,.5) 0%, rgba(28,16,8,.3) 45%, rgba(28,16,8,.72) 100%),
+        url('restaurante-bon-vent (1).jpg') center/cover no-repeat;
+      z-index: 0;
+    }
+    #hero > * { position: relative; z-index: 1; }
+    .hero-badge {
+      display: inline-block; border: 1px solid rgba(201,146,42,.6);
+      color: var(--gold); font-size: .72rem; letter-spacing: .18em;
+      text-transform: uppercase; padding: 6px 18px; margin-bottom: 22px; border-radius: 2px;
+    }
+    #hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(3rem,8vw,6rem); color: var(--white); line-height: 1.1; margin-bottom: 10px; text-shadow: 0 2px 20px rgba(0,0,0,.5); }
+    #hero h1 em { color: var(--gold); font-style: italic; }
+    .hero-sub { font-size: clamp(1rem,2.5vw,1.3rem); color: rgba(255,255,255,.85); font-weight: 300; letter-spacing: .04em; margin-bottom: 36px; max-width: 580px; }
+    .hero-cta { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; align-items: stretch; }
+
+    /* ── BUTTONS ── */
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--rust); color: #fff; text-decoration: none;
+      padding: 14px 32px; border-radius: 4px; font-size: .9rem; font-weight: 700;
+      letter-spacing: .06em; text-transform: uppercase; transition: background .2s, transform .15s; border: none; cursor: pointer;
+    }
+    .btn-primary:hover { background: var(--rust-dk); transform: translateY(-2px); }
+    .btn-secondary {
+      display: inline-flex; align-items: center; gap: 8px; background: transparent;
+      color: #fff; text-decoration: none; padding: 14px 32px; border-radius: 4px;
+      font-size: .9rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+      border: 2px solid rgba(255,255,255,.65); transition: border-color .2s, background .2s;
+    }
+    .btn-secondary:hover { border-color: #fff; background: rgba(255,255,255,.1); }
+
+    /* ── SECTION BASE ── */
+    section { padding: 76px 24px; }
+    .section-inner { max-width: 1100px; margin: 0 auto; }
+    .section-label { display: block; font-size: .72rem; letter-spacing: .22em; text-transform: uppercase; color: var(--rust); margin-bottom: 10px; text-align: center; }
+    .section-title { font-family: 'Playfair Display', serif; font-size: clamp(1.8rem,4vw,2.8rem); color: var(--charcoal); text-align: center; margin-bottom: 16px; line-height: 1.25; }
+    .section-desc { text-align: center; max-width: 600px; margin: 0 auto 52px; color: var(--stone); font-size: 1.05rem; }
+
+    /* ── STORY ── */
+    #story { background: var(--white); }
+    .story-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+    .story-text p { color: var(--stone); margin-bottom: 18px; font-size: 1.05rem; }
+    .story-text .highlight { font-family: 'Playfair Display', serif; font-size: 1.2rem; color: var(--rust); font-style: italic; margin-bottom: 22px; }
+    .story-img { border-radius: 6px; overflow: hidden; box-shadow: 0 12px 40px rgba(0,0,0,.15); position: relative; }
+    .story-img img { width: 100%; height: 420px; object-fit: cover; display: block; }
+    .story-img::after { content: ''; position: absolute; inset: 0; border: 3px solid var(--gold); border-radius: 6px; opacity: .3; pointer-events: none; }
+
+    /* ── PHOTO GALLERY STRIP ── */
+    #gallery { padding: 0; overflow: hidden; }
+    .gallery-strip { display: flex; height: 280px; }
+    .gallery-strip img {
+      scroll-snap-align: start; flex: 1; min-width: 0; object-fit: cover; display: block; transition: flex .4s ease; }
+    .gallery-strip img:hover { flex: 2.5; }
+
+    /* ── HIGHLIGHT CARDS ── */
+    #highlights { background: var(--cream); }
+    .highlights-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 26px; }
+    .h-card { background: var(--white); border-radius: 8px; overflow: hidden; box-shadow: 0 4px 18px rgba(0,0,0,.08); transition: transform .25s, box-shadow .25s; }
+    .h-card:hover { transform: translateY(-6px); box-shadow: 0 14px 42px rgba(0,0,0,.13); }
+    .h-card img { width: 100%; height: 200px; object-fit: cover; display: block; }
+    .h-card-body { padding: 20px; }
+    .h-card-icon { font-size: 1.6rem; margin-bottom: 6px; display: block; }
+    .h-card-title { font-family: 'Playfair Display', serif; font-size: 1.2rem; color: var(--charcoal); margin-bottom: 7px; }
+    .h-card-desc { font-size: .91rem; color: var(--stone); line-height: 1.6; }
+    .h-card-tag { display: inline-block; margin-top: 10px; background: var(--warm); color: var(--rust); font-size: .71rem; letter-spacing: .1em; text-transform: uppercase; padding: 4px 10px; border-radius: 3px; font-weight: 700; }
+
+    /* ── FULL MENU ── */
+    #full-menu { background: var(--charcoal); padding: 80px 24px; }
+    #full-menu .section-label { color: var(--gold); }
+    #full-menu .section-title { color: var(--white); margin-bottom: 8px; }
+    #full-menu .section-desc { color: rgba(255,255,255,.6); margin-bottom: 56px; }
+
+    .menu-grid-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 48px 60px; }
+
+    .menu-cat-title {
+      font-family: 'Playfair Display', serif; font-size: 1.2rem; color: var(--gold);
+      border-bottom: 1px solid rgba(201,146,42,.3); padding-bottom: 10px; margin-bottom: 18px;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .menu-cat-title span { font-size: 1.3rem; }
+
+    .menu-item { display: flex; justify-content: space-between; align-items: baseline; padding: 9px 0; border-bottom: 1px dotted rgba(255,255,255,.1); gap: 16px; }
+    .menu-item:last-child { border-bottom: none; }
+    .menu-item-left { flex: 1; }
+    .menu-item-name { font-size: .97rem; color: var(--white); font-weight: 700; }
+    .menu-item-desc { font-size: .80rem; color: rgba(255,255,255,.5); margin-top: 1px; font-style: italic; }
+    .menu-item-note { font-size: .72rem; color: var(--gold); opacity: .75; }
+    .menu-item-price { font-size: .97rem; color: var(--gold); font-weight: 700; white-space: nowrap; flex-shrink: 0; }
+    .menu-price-double { display: flex; flex-direction: column; align-items: flex-end; gap: 1px; }
+    .menu-price-small { font-size: .72rem; color: rgba(201,146,42,.7); }
+
+    .menu-full-note { margin-top: 36px; text-align: center; color: rgba(255,255,255,.35); font-size: .82rem; font-style: italic; }
+
+    /* ── BBQ BANNER ── */
+    #bbq-banner {
+      background: linear-gradient(to right, rgba(44,36,32,.88), rgba(44,36,32,.65)),
+        url('view from restaurant.jpg') center/cover no-repeat;
+      padding: 80px 24px; text-align: center; color: #fff;
+    }
+    #bbq-banner .section-label { color: var(--gold); }
+    #bbq-banner .section-title { color: #fff; }
+    .bbq-items { display: flex; gap: 28px; justify-content: center; flex-wrap: wrap; margin-top: 40px; }
+    .bbq-item { display: flex; flex-direction: column; align-items: center; gap: 10px; width: 140px; }
+    .bbq-item-icon { font-size: 2.2rem; background: rgba(255,255,255,.08); width: 68px; height: 68px; border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 1px solid rgba(201,146,42,.45); }
+    .bbq-item-name { font-family: 'Playfair Display', serif; font-size: .95rem; color: #fff; text-align: center; }
+
+    /* ── HOURS ── */
+    #hours { background: var(--white); }
+    .hours-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+    .hours-table { width: 100%; border-collapse: collapse; }
+    .hours-table tr { border-bottom: 1px solid rgba(107,92,78,.15); }
+    .hours-table tr:last-child { border-bottom: none; }
+    .hours-table td { padding: 12px 0; font-size: 1rem; }
+    .hours-table td:first-child { font-weight: 700; color: var(--charcoal); }
+    .hours-table td:last-child { text-align: right; color: var(--stone); }
+    .open-tag { display: inline-block; background: #e8f5e9; color: #2e7d32; font-size: .72rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; padding: 3px 9px; border-radius: 3px; }
+    .closed-tag { display: inline-block; background: #fce4ec; color: #c62828; font-size: .72rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; padding: 3px 9px; border-radius: 3px; }
+    .hours-note { margin-top: 22px; padding: 14px 18px; background: var(--warm); border-left: 3px solid var(--gold); border-radius: 3px; font-size: .9rem; color: var(--stone); }
+    .hours-cta { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; height: 100%; gap: 18px; }
+    .hours-cta h3 { font-family: 'Playfair Display', serif; font-size: 1.6rem; color: var(--charcoal); line-height: 1.3; }
+    .hours-cta p { color: var(--stone); font-size: .98rem; }
+
+    /* ── LOCATION ── */
+    #location { background: var(--cream); }
+    .location-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 48px; align-items: start; }
+    .map-wrapper { border-radius: 8px; overflow: hidden; box-shadow: 0 8px 30px rgba(0,0,0,.12); }
+    .map-wrapper iframe { width: 100%; height: 380px; border: none; display: block; }
+    .map-placeholder { width: 100%; height: 380px; background: var(--warm); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; color: var(--stone); font-size: .93rem; text-align: center; padding: 24px; }
+    .map-placeholder .map-icon { font-size: 3rem; }
+    .map-placeholder a { color: var(--rust); font-weight: 700; text-decoration: none; }
+    .location-info h3 { font-family: 'Playfair Display', serif; font-size: 1.5rem; color: var(--charcoal); margin-bottom: 20px; }
+    .info-row { display: flex; gap: 14px; margin-bottom: 17px; align-items: flex-start; }
+    .info-icon { font-size: 1.3rem; flex-shrink: 0; margin-top: 2px; }
+    .info-text { color: var(--stone); font-size: .96rem; }
+    .info-text strong { display: block; color: var(--charcoal); font-weight: 700; margin-bottom: 2px; }
+    .google-btns { display: flex; flex-direction: column; gap: 11px; margin-top: 26px; }
+    .btn-google { display: inline-flex; align-items: center; gap: 10px; background: #4285F4; color: #fff; text-decoration: none; padding: 13px 22px; border-radius: 4px; font-size: .88rem; font-weight: 700; letter-spacing: .04em; transition: background .2s, transform .15s; border: none; cursor: pointer; }
+    .btn-google:hover { background: #1a73e8; transform: translateY(-2px); }
+    .btn-google-reserve { background: var(--rust); }
+    .btn-google-reserve:hover { background: var(--rust-dk); }
+    .google-logo { display: inline-flex; align-items: center; justify-content: center; background: white; border-radius: 2px; width: 22px; height: 22px; font-size: .75rem; font-weight: 900; color: #4285F4; flex-shrink: 0; font-family: sans-serif; }
+
+    /* ── FOOTER ── */
+    footer { background: var(--charcoal); color: rgba(255,255,255,.55); text-align: center; padding: 40px 24px; }
+    footer .footer-name { font-family: 'Playfair Display', serif; font-size: 1.5rem; color: var(--gold); margin-bottom: 4px; }
+    footer .footer-tag { font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; color: rgba(255,255,255,.35); margin-bottom: 18px; }
+    footer p { font-size: .85rem; margin-bottom: 5px; }
+    footer a { color: var(--gold); text-decoration: none; }
+    .footer-note { margin-top: 22px; padding-top: 18px; border-top: 1px solid rgba(255,255,255,.1); font-size: .74rem; color: rgba(255,255,255,.28); }
+
+    /* ── FADE-IN ── */
+    .fade-in { opacity: 0; transform: translateY(22px); transition: opacity .6s ease, transform .6s ease; }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+
+    /* ── PILLARS (01/02/03) ── */
+    #pillars {
+      background: var(--cream);
+      padding: 80px 24px;
+    }
+    .pillars-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .pillars-header {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+    .pillars-grid {
+      display: flex;
+      gap: 0;
+      align-items: flex-start;
+    }
+    .pillar-item {
+      flex: 1;
+      padding: 0 40px;
+      position: relative;
+      text-align: left;
+    }
+    .pillar-item + .pillar-item::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 10px; bottom: 0;
+      width: 1px;
+      background: linear-gradient(to bottom, var(--gold), transparent);
+    }
+    .pillar-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 5.5rem;
+      font-weight: 700;
+      color: var(--warm);
+      line-height: 1;
+      margin-bottom: -10px;
+      display: block;
+      letter-spacing: -0.02em;
+    }
+    .pillar-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--charcoal);
+      margin-bottom: 12px;
+    }
+    .pillar-desc {
+      font-size: .93rem;
+      color: var(--stone);
+      line-height: 1.75;
+    }
+    @media (max-width: 800px) {
+      .pillars-grid { flex-direction: column; gap: 40px; }
+      .pillar-item + .pillar-item::before { display: none; }
+      .pillar-item { padding: 0; border-top: 1px solid var(--gold); padding-top: 32px; }
+      .pillar-num { font-size: 4rem; }
+    }
+
+    /* ── REVIEWS ── */
+    #reviews {
+      background: var(--charcoal);
+      padding: 80px 24px;
+    }
+    .reviews-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 48px;
+    }
+    .review-card {
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(201,146,42,.18);
+      border-radius: 8px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .review-stars { color: var(--gold); font-size: 1rem; letter-spacing: 2px; }
+    .review-text {
+      font-size: .9rem;
+      color: rgba(255,255,255,.8);
+      line-height: 1.75;
+      font-style: italic;
+      flex: 1;
+    }
+    .review-author {
+      font-size: .8rem;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: .06em;
+    }
+    .reviews-footer {
+      text-align: center;
+      margin-top: 48px;
+    }
+    .reviews-footer a {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: #fff;
+      text-decoration: none;
+      border: 1px solid rgba(201,146,42,.4);
+      padding: 12px 28px;
+      border-radius: 4px;
+      font-size: .88rem;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      transition: all .2s;
+    }
+    .reviews-footer a:hover {
+      background: var(--gold);
+      border-color: var(--gold);
+    }
+    .reviews-rating {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      justify-content: center;
+      margin-bottom: 36px;
+    }
+    .reviews-rating .big-score {
+      font-family: 'Playfair Display', serif;
+      font-size: 3.5rem;
+      font-weight: 700;
+      color: var(--gold);
+      line-height: 1;
+    }
+    .reviews-rating .rating-detail { color: rgba(255,255,255,.6); font-size: .82rem; }
+    @media (max-width: 900px) {
+      .reviews-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 600px) {
+      .reviews-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ── RESPONSIVE / MOBILE-FIRST ── */
+    @media (max-width: 1024px) {
+      .highlights-grid { grid-template-columns: 1fr 1fr; }
+      .reviews-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 800px) {
+      .story-grid, .hours-grid, .location-grid { grid-template-columns: 1fr; }
+      .menu-grid-2col { grid-template-columns: 1fr; gap: 36px; }
+      .story-img img { height: 220px; }
+      .gallery-strip { height: 160px; }
+      .gallery-strip img {
+      scroll-snap-align: start; flex: 1 !important; min-width: 120px; }
+      #lang-bar { flex-wrap: wrap; justify-content: center; padding: 8px 12px; gap: 4px; }
+      .lang-btn { padding: 3px 8px; font-size: .68rem; }
+      .highlights-grid { grid-template-columns: 1fr; max-width: 480px; margin: 0 auto; }
+      .reviews-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 600px) {
+      /* Hero */
+      #hero { min-height: 92vh; padding: 90px 20px 48px; }
+      h1 { font-size: 2.8rem; }
+      .hero-sub { font-size: .95rem; }
+      .hero-cta { flex-direction: column; gap: 12px; width: 100%; }
+      .hero-cta a { width: 100%; text-align: center; }
+
+      /* Sections */
+      .section-inner { padding: 0 18px; }
+      section { padding: 60px 0; }
+      .section-title { font-size: 1.7rem; }
+
+      /* Nav / Lang bar */
+      #lang-bar { gap: 3px; }
+
+      /* Story */
+      .story-grid { gap: 28px; }
+      .story-text h2 { font-size: 1.55rem; }
+
+      /* Pillars */
+      #pillars { padding: 56px 20px; }
+      .pillar-num { font-size: 3.5rem; }
+      .pillars-grid { gap: 32px; }
+      .pillar-item { padding: 0 0 0 0; }
+      .pillar-item + .pillar-item { border-top: 1px solid rgba(201,146,42,.3); padding-top: 28px; }
+      .pillar-item + .pillar-item::before { display: none; }
+
+      /* Gallery */
+      .gallery-strip { height: 140px; overflow-x: auto; overflow-y: hidden; flex-wrap: nowrap; }
+      .gallery-strip img {
+      scroll-snap-align: start; min-width: 120px; flex-shrink: 0; }
+
+      /* Menu */
+      #full-menu { padding: 56px 0; }
+      .menu-item { padding: 12px 0; }
+
+      /* BBQ banner */
+      #bbq-banner { padding: 56px 20px; }
+      .bbq-items { gap: 14px; flex-wrap: wrap; justify-content: center; }
+      .bbq-item { min-width: 80px; }
+
+      /* Reviews */
+      #reviews { padding: 56px 18px; }
+      .reviews-rating .big-score { font-size: 2.8rem; }
+      .review-card { padding: 20px; }
+
+      /* Hours */
+      #hours { padding: 56px 0; }
+      .hours-cta { margin-top: 36px; }
+      .hours-table td { font-size: .88rem; }
+
+      /* Location / Map */
+      .map-wrapper iframe { height: 280px !important; }
+      .location-info h3 { font-size: 1.2rem; }
+      .google-btns { flex-direction: column; }
+      .btn-google { text-align: center; justify-content: center; }
+
+      /* Footer */
+      footer { padding: 48px 20px 32px; }
+    }
+    
+    /* Touch-friendly tap targets */
+    @media (pointer: coarse) {
+      .lang-btn { padding: 6px 12px; min-height: 36px; }
+      .btn-primary, .btn-secondary, .btn-google { min-height: 48px; display: inline-flex; align-items: center; justify-content: center; }
+      .bbq-item { padding: 14px 10px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════ LANGUAGE BAR ═══════════════════════════════ -->
+<div id="lang-bar">
+  <span>🌐</span>
+  <button class="lang-btn active" onclick="setLang('en')">EN</button>
+  <button class="lang-btn" onclick="setLang('nl')">NL</button>
+  <button class="lang-btn" onclick="setLang('fr')">FR</button>
+  <button class="lang-btn" onclick="setLang('es')">ES</button>
+  <button class="lang-btn" onclick="setLang('de')">DE</button>
+</div>
+
+
+<!-- ═══════════════════════════════ HERO ═══════════════════════════════ -->
+<section id="hero">
+  <div class="hero-badge" data-i18n="hero-badge">Bar-Café &amp; Restaurant · Mountain Dining</div>
+  <h1><em>Bon Vent</em></h1>
+  <p class="hero-sub" data-i18n="hero-sub">
+    Savour the flavours of the mountains — honest food, charcoal fire, and a view that takes your breath away.
+  </p>
+  <div class="hero-cta">
+    <!-- ⚠️ Replace with your Google Reserve link -->
+    <a href="https://reserve.google.com/YOUR-BUSINESS-ID" target="_blank" class="btn-primary" data-i18n="btn-reserve">🗓 Reserve a Table</a>
+    <a href="#full-menu" class="btn-secondary" data-i18n="btn-menu">🍽 Discover the Menu</a>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════ STORY ═══════════════════════════════ -->
+<section id="story">
+  <div class="section-inner">
+    <div class="story-grid fade-in">
+      <div class="story-text">
+        <span class="section-label" data-i18n="story-label">Our Story</span>
+        <h2 class="section-title" style="text-align:left;margin-bottom:18px;" data-i18n="story-title">After the hike, the feast begins</h2>
+        <p class="highlight" data-i18n="story-highlight">"A good wind, good food, and good company — that is all you need in the mountains."</p>
+        <p data-i18n="story-p1">Nestled in the heart of the mountains, Bon Vent is the perfect stop after a long hike or a scenic drive through the peaks. We believe the mountains deserve honest food — made with love, cooked slowly, and served generously.</p>
+        <p data-i18n="story-p2">From our legendary homemade <strong>Arroz al Horno</strong> to our sizzling charcoal-grilled meats and sausages, every plate tells a story of tradition, care, and Spanish warmth.</p>
+      </div>
+      <div class="story-img">
+        <img src="binnen in restaurant.jpg" alt="Inside Bon Vent restaurant" loading="lazy" />
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- ═══════════════════════════════ PILLARS 01/02/03 ═══════════════════════════════ -->
+<section id="pillars">
+  <div class="pillars-inner">
+    <div class="pillars-header fade-in">
+      <span class="section-label" data-i18n="pillars-label">Why Bon Vent</span>
+      <h2 class="section-title" data-i18n="pillars-title">The three things we believe in</h2>
+    </div>
+    <div class="pillars-grid">
+
+      <div class="pillar-item fade-in">
+        <span class="pillar-num">01</span>
+        <div class="pillar-title" data-i18n="p1-title">Local Ingredients</div>
+        <div class="pillar-desc" data-i18n="p1-desc">Fresh produce from the Bernia valley — vegetables, olive oil and herbs straight from the farmer. We know where our ingredients come from.</div>
+      </div>
+
+      <div class="pillar-item fade-in">
+        <span class="pillar-num">02</span>
+        <div class="pillar-title" data-i18n="p2-title">Wood-Fired Oven &amp; Charcoal</div>
+        <div class="pillar-desc" data-i18n="p2-desc">Everything is prepared over firewood or charcoal — arroz al horno, grilled meats, fish and more. Slow cooked, the way it should be.</div>
+      </div>
+
+      <div class="pillar-item fade-in">
+        <span class="pillar-num">03</span>
+        <div class="pillar-title" data-i18n="p3-title">Views &amp; Terraces</div>
+        <div class="pillar-desc" data-i18n="p3-desc">Dine with the Sierra Bernia ridge as your backdrop. Every table is an experience — whether inside or out on the terrace.</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════ GALLERY ═══════════════════════════════ -->
+<div id="gallery">
+  <div class="gallery-strip">
+    <img src="view from terras 2.jpg"          alt="Mountain view terrace"       loading="lazy" />
+    <img src="arroz al horno de lena.jpg"      alt="Arroz al Horno wood oven"    loading="lazy" />
+    <img src="buena-parrilla-de-carne.jpg"     alt="Charcoal BBQ grill"          loading="lazy" />
+    <img src="vooraanzicht.jpg"                alt="Bon Vent restaurant exterior" loading="lazy" />
+    <img src="homemade postres.jpg"            alt="Homemade desserts"            loading="lazy" />
+    <img src="fideua-de-pato.jpg"              alt="Fideuà de pato"               loading="lazy" />
+    <img src="ensalada.jpg"                    alt="Fresh salad"                  loading="lazy" />
+    <img src="uitzicht.jpg"                    alt="Sierra Bernia panorama"       loading="lazy" />
+    <img src="restaurante-bon-vent (2).jpg"    alt="Bon Vent terrace"             loading="lazy" />
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════ HIGHLIGHT CARDS ═══════════════════════════════ -->
+<section id="highlights">
+  <div class="section-inner">
+    <span class="section-label fade-in" data-i18n="hl-label">Our Specialties</span>
+    <h2 class="section-title fade-in" data-i18n="hl-title">Made with love, every day</h2>
+    <p class="section-desc fade-in" data-i18n="hl-desc">Simple ingredients. Traditional recipes. Cooked with fire and passion — just the way it should be.</p>
+
+    <div class="highlights-grid">
+
+      <div class="h-card fade-in">
+        <img src="arroz al horno de lena.jpg" alt="Arroz al Horno" loading="lazy" />
+        <div class="h-card-body">
+          <span class="h-card-icon">🥘</span>
+          <h3 class="h-card-title">Arroz al Horno</h3>
+          <p class="h-card-desc" data-i18n="hl1-desc">Our crown jewel — a golden oven-baked rice dish prepared fresh every day from a traditional recipe. Rich, aromatic, and deeply satisfying.</p>
+          <span class="h-card-tag" data-i18n="tag-sig">⭐ House Signature</span>
+        </div>
+      </div>
+
+      <div class="h-card fade-in">
+        <img src="pollo al ajio.jpg" alt="Pollo al Ajillo" loading="lazy" />
+        <div class="h-card-body">
+          <span class="h-card-icon">🍗</span>
+          <h3 class="h-card-title" data-i18n="hl2-title">Chicken from the Grill</h3>
+          <p class="h-card-desc" data-i18n="hl2-desc">Slowly grilled over glowing charcoal until the skin is perfectly crisp and the meat falls tenderly off the bone. Available plain or in garlic sauce.</p>
+          <span class="h-card-tag" data-i18n="tag-bbq">🔥 Charcoal BBQ</span>
+        </div>
+      </div>
+
+      <div class="h-card fade-in">
+        <img src="buena-parrilla-de-carne.jpg" alt="Mixed grill" loading="lazy" />
+        <div class="h-card-body">
+          <span class="h-card-icon">🥩</span>
+          <h3 class="h-card-title" data-i18n="hl3-title">Parrilla Mix</h3>
+          <p class="h-card-desc" data-i18n="hl3-desc">A generous platter of mixed grilled meats — lamb, chicken, sausages — straight from the charcoal fire. The ideal mountain feast.</p>
+          <span class="h-card-tag" data-i18n="tag-bbq2">🔥 Charcoal BBQ</span>
+        </div>
+      </div>
+
+      <div class="h-card fade-in">
+        <img src="home made postre 2.jpg" alt="Homemade desserts" loading="lazy" />
+        <div class="h-card-body">
+          <span class="h-card-icon">🍮</span>
+          <h3 class="h-card-title" data-i18n="hl4-title">Homemade Desserts</h3>
+          <p class="h-card-desc" data-i18n="hl4-desc">The perfect ending. Our cakes and desserts are made fresh every morning — sweet, generous, and full of Spanish soul. Save room!</p>
+          <span class="h-card-tag" data-i18n="tag-home">🏠 Homemade</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════ FULL MENU ═══════════════════════════════ -->
+<section id="full-menu">
+  <div class="section-inner">
+    <span class="section-label" data-i18n="menu-label">Raciones / Helping / Ration</span>
+    <h2 class="section-title" data-i18n="menu-title">Our Full Menu</h2>
+    <p class="section-desc" data-i18n="menu-desc">All dishes are freshly prepared. Rice dishes are served for a minimum of 2 persons.</p>
+
+    <div class="menu-grid-2col fade-in">
+
+      <!-- STARTERS -->
+      <div>
+        <div class="menu-cat-title"><span>🥗</span> <span data-i18n="cat-starters">Starters</span></div>
+
+        <div class="menu-item">
+          <div class="menu-item-left">
+            <div class="menu-item-name">Ensalada Bon Vent</div>
+            <div class="menu-item-desc" data-i18n="d-ensalada">House salad</div>
+          </div>
+          <div class="menu-item-price">9,00€</div>
+        </div>
+
+        <div class="menu-item">
+          <div class="menu-item-left">
+            <div class="menu-item-name">Jamón y Queso</div>
+            <div class="menu-item-desc" data-i18n="d-jamon">Ham and cheese</div>
+          </div>
+          <div class="menu-item-price">11,00€</div>
+        </div>
+
+        <div class="menu-item">
+          <div class="menu-item-left">
+            <div class="menu-item-name">Parrillada de Verduras</div>
+            <div class="menu-item-desc" data-i18n="d-verduras">Grilled vegetables</div>
+          </div>
+          <div class="menu-item-price">15,00€</div>
+        </div>
+
+        <div class="menu-item">
+          <div class="menu-item-left">
+            <div class="menu-item-name">Coci</div>
+            <div class="menu-item-desc" data-i18n="d-coci">Traditional Valencian chickpea stew</div>
+          </div>
+          <div class="menu-item-price">—</div>
+        </div>
+
+        <div class="menu-item">
+          <div class="menu-item-left">
+            <div class="menu-item-name">Figatell</div>
+            <div class="menu-item-desc" data-i18n="d-figatell">Homemade pork &amp; herb patties</div>
+            <div class="menu-item-note" data-i18n="min2">min. 2 pers.</div>
+          </div>
+          <div class="menu-item-price">1,50€</div>
+        </div>
+
+        <div class="menu-item">
+          <div class="menu-item-left">
+            <div class="menu-item-name">Espencat</div>
+            <div class="menu-item-desc" data-i18n="d-espencat">Roasted pepper &amp; aubergine salad</div>
+          </div>
+          <div class="menu-item-price">3,50€</div>
+        </div>
+
+        <div class="menu-item">
+          <div class="menu-item-left">
+            <div class="menu-item-name">Selección de Embutidos Grill</div>
+            <div class="menu-item-desc" data-i18n="d-embutidos">Grilled charcuterie selection</div>
+          </div>
+          <div class="menu-item-price">
+            <div class="menu-price-double">
+              <span>6,00€</span>
+              <span class="menu-price-small" data-i18n="d-embutidos-large">large: 12,00€</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MEATS -->
+      <div>
+        <div class="menu-cat-title"><span>🥩</span> <span data-i18n="cat-meats">Meats</span></div>
+
+        <div class="menu-item">
+          <div class="menu-item-left">
+            <div class="menu-item-name">Chuletas de Cordero</div>
+            <div class="menu-item-desc" data-i18n="d-cordero">Lamb chops · grilled</div>
+          </div>
+          <div class="menu-item-price">11,00€</div>
+        </div>
+
+        <div class="menu-item">
+          <div class="menu-item-left">
+            <div class="menu-item-name">½ Conejo</div>
+            <div class="menu-item-desc" data-i18n="d-conejo">Half grilled rabbit</div>
+          </div>
+          <div class="menu-item-price">17,00€</div>
+        </div>
+
+        <div class="menu-item">
+          <div class="menu-item-left">
+            <div class="menu-item-name">Pollo</div>
+            <div class="menu-item-desc" data-i18n="d-pollo">Grilled chicken</div>
+          </div>
+          <div class="menu-item-price">14,00€</div>
+        </div>
+
+        <div class="menu-item">
+          <div class="menu-item-left">
+            <div class="menu-item-name">Parrilla Mix</div>
+            <div class="menu-item-desc" data-i18n="d-parrilla">Mixed grill platter</div>
+          </div>
+          <div class="menu-item-price">20,00€</div>
+        </div>
+
+        <div class="menu-item">
+          <div class="menu-item-left">
+            <div class="menu-item-name">Conejo al Ajillo</div>
+            <div class="menu-item-desc" data-i18n="d-conejoajillo">Rabbit in garlic sauce</div>
+          </div>
+          <div class="menu-item-price">19,00€</div>
+        </div>
+
+        <div class="menu-item">
+          <div class="menu-item-left">
+            <div class="menu-item-name">Pollo al Ajillo</div>
+            <div class="menu-item-desc" data-i18n="d-polloajillo">Chicken in garlic sauce</div>
+          </div>
+          <div class="menu-item-price">16,00€</div>
+        </div>
+      </div>
+
+      <!-- FISH -->
+      <div>
+        <div class="menu-cat-title"><span>🦑</span> <span data-i18n="cat-fish">Fish</span></div>
+
+        <div class="menu-item">
+          <div class="menu-item-left">
+            <div class="menu-item-name">Sepia Grill</div>
+            <div class="menu-item-desc" data-i18n="d-sepia">Grilled cuttlefish</div>
+          </div>
+          <div class="menu-item-price">17,00€</div>
+        </div>
+      </div>
+
+      <!-- RICE -->
+      <div>
+        <div class="menu-cat-title"><span>🥘</span> <span data-i18n="cat-rice">Rice Dishes</span></div>
+
+        <div class="menu-item">
+          <div class="menu-item-left">
+            <div class="menu-item-name">Paella Bernia</div>
+            <div class="menu-item-desc" data-i18n="d-bernia">Bernia mountain paella</div>
+            <div class="menu-item-note" data-i18n="min2b">min. 2 pers.</div>
+          </div>
+          <div class="menu-item-price">14,00€</div>
+        </div>
+
+        <div class="menu-item">
+          <div class="menu-item-left">
+            <div class="menu-item-name">Paella de Verduras</div>
+            <div class="menu-item-desc" data-i18n="d-verdpaella">Vegetable paella</div>
+            <div class="menu-item-note" data-i18n="min2c">min. 2 pers.</div>
+          </div>
+          <div class="menu-item-price">—</div>
+        </div>
+
+        <div class="menu-item">
+          <div class="menu-item-left">
+            <div class="menu-item-name">Paella Mixta</div>
+            <div class="menu-item-desc" data-i18n="d-mixta">Mixed paella</div>
+            <div class="menu-item-note" data-i18n="min2d">min. 2 pers.</div>
+          </div>
+          <div class="menu-item-price">—</div>
+        </div>
+
+        <div class="menu-item">
+          <div class="menu-item-left">
+            <div class="menu-item-name">Arroz al Horno ⭐</div>
+            <div class="menu-item-desc" data-i18n="d-arroz">Oven-baked rice · house specialty</div>
+            <div class="menu-item-note" data-i18n="min2e">min. 2 pers.</div>
+          </div>
+          <div class="menu-item-price">—</div>
+        </div>
+
+        <div class="menu-item">
+          <div class="menu-item-left">
+            <div class="menu-item-name">Fideuà de Pato</div>
+            <div class="menu-item-desc" data-i18n="d-fideua">Duck noodle fideuà</div>
+            <div class="menu-item-note" data-i18n="min2f">min. 2 pers.</div>
+          </div>
+          <div class="menu-item-price">—</div>
+        </div>
+      </div>
+
+      <!-- DESSERTS — spans full row -->
+      <div style="grid-column: 1 / -1; border-top: 1px solid rgba(201,146,42,.2); padding-top: 36px;">
+        <div class="menu-cat-title"><span>🍮</span> <span data-i18n="cat-desserts">Desserts</span></div>
+        <div class="menu-item" style="max-width:480px;">
+          <div class="menu-item-left">
+            <div class="menu-item-name">Tartas Caseras</div>
+            <div class="menu-item-desc" data-i18n="d-tartas">Homemade cakes — ask for today's selection</div>
+          </div>
+          <div class="menu-item-price">—</div>
+        </div>
+      </div>
+
+    </div>
+
+    <p class="menu-full-note" data-i18n="menu-note">
+      Prices marked — are updated seasonally. Ask our team for today's prices and daily specials.
+    </p>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════ BBQ BANNER ═══════════════════════════════ -->
+<div id="bbq-banner">
+  <div class="section-inner">
+    <span class="section-label" data-i18n="bbq-label">The Grill</span>
+    <h2 class="section-title fade-in" data-i18n="bbq-title">Everything from the charcoal fire</h2>
+    <p class="section-desc fade-in" style="color:rgba(255,255,255,.72);" data-i18n="bbq-desc">We light the coals every morning. No shortcuts. Just fire, smoke, and flavour.</p>
+    <div class="bbq-items fade-in">
+      <div class="bbq-item"><div class="bbq-item-icon">🍗</div><span class="bbq-item-name" data-i18n="bbq-chicken">Chicken</span></div>
+      <div class="bbq-item"><div class="bbq-item-icon">🥩</div><span class="bbq-item-name" data-i18n="bbq-mixed">Mixed Grill</span></div>
+      <div class="bbq-item"><div class="bbq-item-icon">🌭</div><span class="bbq-item-name" data-i18n="bbq-sausages">Sausages</span></div>
+      <div class="bbq-item"><div class="bbq-item-icon">🐇</div><span class="bbq-item-name" data-i18n="bbq-rabbit">Rabbit</span></div>
+      <div class="bbq-item"><div class="bbq-item-icon">🦑</div><span class="bbq-item-name" data-i18n="bbq-sepia">Cuttlefish</span></div>
+    </div>
+  </div>
+</div>
+
+
+
+<!-- ═══════════════════════════════ REVIEWS ═══════════════════════════════ -->
+<section id="reviews">
+  <div class="reviews-inner">
+    <div style="text-align:center;" class="fade-in">
+      <span class="section-label" style="color:var(--gold);" data-i18n="rev-label">Google Reviews</span>
+      <h2 class="section-title" style="color:#fff;" data-i18n="rev-title">What our guests say</h2>
+    </div>
+
+    <div class="reviews-rating fade-in">
+      <div class="big-score">4.5</div>
+      <div>
+        <div style="color:var(--gold);font-size:1.3rem;letter-spacing:3px;">★★★★½</div>
+        <div class="rating-detail" data-i18n="rev-google">Google · Restaurant Guru 4.8</div>
+      </div>
+    </div>
+
+    <div class="reviews-grid">
+
+      <div class="review-card fade-in">
+        <div class="review-stars">★★★★★</div>
+        <div class="review-text">"Lo encontramos por casualidad y desde luego el arroz al horno que comimos fue sin duda el mejor recuerdo de ese viaje. Vistas increíbles de la sierra Bernia. El camarero nos hizo sentir como en casa. Calidad precio inmejorable!"</div>
+        <div class="review-author">Lourdes H. · Google</div>
+      </div>
+
+      <div class="review-card fade-in">
+        <div class="review-stars">★★★★★</div>
+        <div class="review-text">"De los pocos restaurantes que quedan por la Marina Alta que todavía ofrecen comida realmente casera, deliciosa, hecha con cariño y a precios realmente razonables. El personal es un encanto."</div>
+        <div class="review-author">Ivan G. · Google</div>
+      </div>
+
+      <div class="review-card fade-in">
+        <div class="review-stars">★★★★★</div>
+        <div class="review-text">"Después de una caminata de más de 3 horas por la sierra de Bernia, que te reciban con una sonrisa y la cocina abierta casi a las cuatro de la tarde... es simplemente maravilloso. Comida de 10 y trato de 11. ¡Repetiremos!"</div>
+        <div class="review-author">Verónika F. · Google</div>
+      </div>
+
+      <div class="review-card fade-in">
+        <div class="review-stars">★★★★★</div>
+        <div class="review-text">"Boníssim tot! Desde el alioli, hasta la mistela... pasando por figatells, cocas, chuletas y postre de calabaza (casero de verdad). 25€ por persona y con muy buen servicio. Absolutamente recomendable."</div>
+        <div class="review-author">Diego T. · Google</div>
+      </div>
+
+      <div class="review-card fade-in">
+        <div class="review-stars">★★★★★</div>
+        <div class="review-text">"Un restaurante en la sierra de Bernia, familiar y acogedor, con maravillosas vistas. La ubicación permite disfrutar de un entorno natural con mucha calma y paz. El camarero hace buenas recomendaciones y es muy atento."</div>
+        <div class="review-author">Angela B. · Google</div>
+      </div>
+
+      <div class="review-card fade-in">
+        <div class="review-stars">★★★★★</div>
+        <div class="review-text">"Muy amables y la comida auténtica y local. Llegas allí y no te quieres marchar. Recomiendo el espencat y el arroz al horno. Un lugar con mucho encanto."</div>
+        <div class="review-author">Paula H. · Google</div>
+      </div>
+
+    </div>
+
+    <div class="reviews-footer fade-in">
+      <a href="https://www.google.com/maps/place/Rte.+Bon+Vent/@38.6777599,-0.0480883,17z/data=!4m8!3m7!1s0xd61ff0bad84286d:0x8222bab9ca557a45!8m2!3d38.6777599!4d-0.0480883!9m1!1b1" target="_blank">
+        <span style="font-size:1.1rem;">G</span>
+        <span data-i18n="rev-read-all">Read all reviews on Google</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════ HOURS ═══════════════════════════════ -->
+<section id="hours">
+  <div class="section-inner">
+    <div class="hours-grid">
+
+      <div class="fade-in">
+        <span class="section-label" data-i18n="hours-label">Opening Hours</span>
+        <h2 class="section-title" style="text-align:left;margin-bottom:26px;" data-i18n="hours-title">When to find us</h2>
+        <table class="hours-table">
+          <tbody>
+            <tr><td data-i18n="day-mon">Monday</td><td><span class="closed-tag" data-i18n="closed">Closed</span></td></tr>
+            <tr><td data-i18n="day-tue">Tuesday</td><td><span class="closed-tag" data-i18n="closed2">Closed</span></td></tr>
+            <tr><td data-i18n="day-wed">Wednesday</td><td><span class="open-tag">11:30 – 16:30</span></td></tr>
+            <tr><td data-i18n="day-thu">Thursday</td><td><span class="open-tag">11:30 – 16:30</span></td></tr>
+            <tr><td data-i18n="day-fri">Friday</td><td><span class="open-tag">11:30 – 16:00</span></td></tr>
+            <tr><td data-i18n="day-sat">Saturday</td><td><span class="open-tag">11:30 – 17:00</span></td></tr>
+            <tr><td data-i18n="day-sun">Sunday</td><td><span class="open-tag">11:30 – 17:00</span></td></tr>
+          </tbody>
+        </table>
+        <div class="hours-note"><span data-i18n="hours-note">🏔 Hours may vary in winter. Call ahead on public holidays.</span></div>
+      </div>
+
+      <div class="hours-cta fade-in">
+        <h3 data-i18n="hours-cta-title">Ready for a mountain meal?</h3>
+        <p data-i18n="hours-cta-desc">After a hike through the peaks or a scenic drive through the sierra, Bon Vent is your table in the mountains. Relax, eat well, and let the landscape do the rest.</p>
+        <!-- ⚠️ Replace with your Google Reserve link -->
+        <a href="https://reserve.google.com/YOUR-BUSINESS-ID" target="_blank" class="btn-primary" data-i18n="btn-reserve2">🗓 Reserve Your Table</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════ LOCATION ═══════════════════════════════ -->
+<section id="location">
+  <div class="section-inner">
+    <span class="section-label fade-in" data-i18n="loc-label">Find Us</span>
+    <h2 class="section-title fade-in" data-i18n="loc-title">In the mountains — and worth the drive</h2>
+
+    <div class="location-grid fade-in">
+
+      <div class="map-wrapper">
+        <!--
+          ⚠️ REPLACE the div below with your Google Maps <iframe> embed:
+          1. Go to maps.google.com → find your business
+          2. Share → Embed a map → copy the iframe src URL
+          3. Paste it as: <iframe src="YOUR_URL" ...></iframe>
+        -->
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3114.7436154848183!2d-0.04808830321044922!3d38.67775990000001!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd61ff0bad84286d%3A0x8222bab9ca557a45!2sRte.%20Bon%20Vent!5e0!3m2!1ses!2ses!4v1710113365190!5m2!1ses!2ses"
+          width="100%" height="380" style="border:0;display:block;" allowfullscreen loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade" title="Bon Vent location"></iframe>
+      </div>
+
+      <div class="location-info">
+        <h3 data-i18n="loc-how">How to find us</h3>
+
+        <div class="info-row">
+          <span class="info-icon">📍</span>
+          <div class="info-text">
+            <strong data-i18n="info-addr-lbl">Address</strong>
+            <!-- ⚠️ Replace with real address -->
+            <span data-i18n="info-addr">CV-749, Km 11'5 · 03727 Xaló, Alicante · Spain</span>
+          </div>
+        </div>
+
+        <div class="info-row">
+          <span class="info-icon">🕐</span>
+          <div class="info-text">
+            <strong data-i18n="info-hrs-lbl">Opening hours</strong>
+            <span data-i18n="info-hrs">Wed–Fri 11:30–16:00/16:30 · Sat–Sun 11:30–17:00</span>
+          </div>
+        </div>
+
+        <div class="info-row">
+          <span class="info-icon">📞</span>
+          <div class="info-text">
+            <strong data-i18n="info-ph-lbl">Phone</strong>
+            <!-- ⚠️ Replace with real phone -->
+            <a href="tel:+34696659554">+34 696 65 95 54</a>
+          </div>
+        </div>
+
+        <div class="info-row">
+          <span class="info-icon">🚗</span>
+          <div class="info-text">
+            <strong data-i18n="info-park-lbl">Parking &amp; Access</strong>
+            <span data-i18n="info-park">Free parking on site. Accessible by mountain road — follow signs from the village centre.</span>
+          </div>
+        </div>
+
+        <div class="google-btns">
+          <!-- ⚠️ Replace with your Google Business Profile URL -->
+          <a href="https://maps.app.goo.gl/XP8b49BoyeSTcpdp6" target="_blank" class="btn-google">
+            <span class="google-logo">G</span>
+            <span data-i18n="btn-gbp">View on Google Business</span>
+          </a>
+          <!-- ⚠️ Replace with your Google Reserve link -->
+          <a href="https://reserve.google.com/YOUR-BUSINESS-ID" target="_blank" class="btn-google btn-google-reserve">
+            🗓 <span data-i18n="btn-res3">Reserve a table via Google</span>
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════ FOOTER ═══════════════════════════════ -->
+<footer>
+  <div class="footer-name">Bon Vent</div>
+  <div class="footer-tag" data-i18n="ft-tag">Bar-Café &amp; Restaurant · Mountain Dining</div>
+  <!-- ⚠️ Replace with real address & phone -->
+  <p data-i18n="ft-addr">CV-749, Km 11'5 · Xaló, Alicante · España</p>
+  <p>📞 <a href="tel:+34696659554">+34 696 65 95 54</a></p>
+  <p data-i18n="ft-hrs">Wo–Vr 11:30–16:00/16:30 &nbsp;·&nbsp; Za–Zo 11:30–17:00</p>
+  <div class="footer-note"><span data-i18n="ft-copy">© 2025 Bon Vent – Bar-Café & Restaurant. All rights reserved.</span></div>
+</footer>
+
+
+<!-- ═══════════════════════════════ SCRIPTS ═══════════════════════════════ -->
+<script>
+const i18n = {
+  en: {
+    'hero-badge':'Bar-Café & Restaurant · Mountain Dining',
+    'hero-sub':'Savour the flavours of the mountains — honest food, charcoal fire, and a view that takes your breath away.',
+    'btn-reserve':'🗓 Reserve a Table','btn-menu':'🍽 Discover the Menu',
+    'story-label':'Our Story','story-title':'After the hike, the feast begins',
+    'story-highlight':'"A good wind, good food, and good company — that is all you need in the mountains."',
+    'story-p1':'Nestled in the heart of the mountains, Bon Vent is the perfect stop after a long hike or a scenic drive through the peaks. We believe the mountains deserve honest food — made with love, cooked slowly, and served generously.',
+    'story-p2':'From our legendary homemade <strong>Arroz al Horno</strong> to our sizzling charcoal-grilled meats and sausages, every plate tells a story of tradition, care, and Spanish warmth.',
+    'hl-label':'Our Specialties','hl-title':'Made with love, every day',
+    'hl-desc':'Simple ingredients. Traditional recipes. Cooked with fire and passion — just the way it should be.',
+    'hl1-desc':'Our crown jewel — a golden oven-baked rice dish prepared fresh every day from a traditional recipe. Rich, aromatic, and deeply satisfying.',
+    'hl2-title':'Chicken from the Grill','hl2-desc':'Slowly grilled over charcoal until the skin is perfectly crisp. Available plain or in garlic sauce.',
+    'hl3-title':'Parrilla Mix','hl3-desc':'A generous platter of mixed grilled meats — lamb, chicken, sausages — straight from the charcoal fire. The ideal mountain feast.',
+    'hl4-title':'Homemade Desserts','hl4-desc':'The perfect ending. Our cakes are made fresh every morning — sweet, generous, full of Spanish soul.',
+    'tag-sig':'⭐ House Signature','tag-bbq':'🔥 Charcoal BBQ','tag-bbq2':'🔥 Charcoal BBQ','tag-home':'🏠 Homemade',
+    'menu-label':'Raciones / Helping / Ration','menu-title':'Our Full Menu',
+    'menu-desc':'All dishes are freshly prepared. Rice dishes are served for a minimum of 2 persons.',
+    'cat-starters':'Starters','cat-meats':'Meats','cat-fish':'Fish','cat-rice':'Rice Dishes','cat-desserts':'Desserts',
+    'd-ensalada':'House salad','d-jamon':'Ham and cheese','d-verduras':'Grilled vegetables',
+    'd-coci':'Traditional Valencian chickpea stew','d-figatell':'Homemade pork & herb patties',
+    'd-espencat':'Roasted pepper & aubergine salad','d-embutidos':'Grilled charcuterie selection',
+    'd-embutidos-large':'large: 12,00€','d-cordero':'Lamb chops · grilled','d-conejo':'Half grilled rabbit',
+    'd-pollo':'Grilled chicken','d-parrilla':'Mixed grill platter','d-conejoajillo':'Rabbit in garlic sauce',
+    'd-polloajillo':'Chicken in garlic sauce','d-sepia':'Grilled cuttlefish',
+    'd-bernia':'Bernia mountain paella','d-verdpaella':'Vegetable paella','d-mixta':'Mixed paella',
+    'd-arroz':'Oven-baked rice · house specialty','d-fideua':'Duck noodle fideuà',
+    'd-tartas':'Homemade cakes — ask for today\'s selection',
+    'min2':'min. 2 pers.','min2b':'min. 2 pers.','min2c':'min. 2 pers.','min2d':'min. 2 pers.','min2e':'min. 2 pers.','min2f':'min. 2 pers.',
+    'menu-note':'Prices marked — are updated seasonally. Ask our team for today\'s prices and daily specials.',
+    'bbq-label':'The Grill','bbq-title':'Everything from the charcoal fire',
+    'bbq-desc':'We light the coals every morning. No shortcuts. Just fire, smoke, and flavour.',
+    'bbq-chicken':'Chicken','bbq-mixed':'Mixed Grill','bbq-sausages':'Sausages','bbq-rabbit':'Rabbit','bbq-sepia':'Cuttlefish',
+    'hours-label':'Opening Hours','hours-title':'When to find us',
+    'day-mon':'Monday','day-tue':'Tuesday','day-wed':'Wednesday','day-thu':'Thursday','day-fri':'Friday','day-sat':'Saturday','day-sun':'Sunday',
+    'closed':'Closed','closed2':'Closed',
+    'hours-note':'🏔 Hours may vary in winter. Call ahead on public holidays.',
+    'hours-cta-title':'Ready for a mountain meal?',
+    'hours-cta-desc':'After a hike through the peaks or a scenic drive through the sierra, Bon Vent is your table in the mountains. Relax, eat well, and let the landscape do the rest.',
+    'btn-reserve2':'🗓 Reserve Your Table',
+    'loc-label':'Find Us','loc-title':'In the mountains — and worth the drive','loc-how':'How to find us',
+    'info-addr-lbl':'Address','info-addr':'CV-749, Km 11\'5 · 03727 Xaló, Alicante',
+    'info-hrs-lbl':'Opening hours','info-hrs':'Wed–Fri 11:30–16:00/16:30 · Sat–Sun 11:30–17:00',
+    'info-ph-lbl':'Phone','info-park-lbl':'Parking & Access',
+    'info-park':'Free parking on site. Accessible by mountain road — follow signs from the village centre.',
+    'btn-gbp':'View on Google Business','btn-res3':'Reserve a table via Google',
+    'ft-tag':'Bar-Café & Restaurant · Mountain Dining','ft-addr':'CV-749, Km 11\'5 · Xaló, Alicante · España',
+    'ft-hrs':'Wed–Fri 11:30 | Sat–Sun 11:30–17:00','ft-copy':'© 2025 Bon Vent – Bar-Café & Restaurant. All rights reserved.',
+    'pillars-label':'Why Bon Vent','pillars-title':'The three things we believe in',
+    'p1-title':'Local Ingredients','p1-desc':'Fresh produce from the Bernia valley — vegetables, olive oil and herbs straight from the farmer. We know where our ingredients come from.',
+    'p2-title':'Wood-Fired Oven & Charcoal','p2-desc':'Everything is prepared over firewood or charcoal — arroz al horno, grilled meats, fish and more. Slow cooked, the way it should be.',
+    'p3-title':'Views & Terraces','p3-desc':'Dine with the Sierra Bernia ridge as your backdrop. Every table is an experience — whether inside or out on the terrace.',
+    'rev-label':'Google Reviews','rev-title':'What our guests say','rev-google':'Google · Restaurant Guru 4.8','rev-read-all':'Read all reviews on Google',
+  },
+  nl: {
+    'hero-badge':'Bar-Café & Restaurant · Bergrestaurant',
+    'hero-sub':'Geniet van de smaken van de bergen — eerlijk eten, houtskool en een uitzicht dat je de adem beneemt.',
+    'btn-reserve':'🗓 Reserveer een Tafel','btn-menu':'🍽 Ontdek het Menu',
+    'story-label':'Ons Verhaal','story-title':'Na de wandeling begint het feest',
+    'story-highlight':'"Een goede wind, goed eten en goed gezelschap — meer heb je niet nodig in de bergen."',
+    'story-p1':'Verscholen in het hart van de bergen is Bon Vent de perfecte tussenstop na een lange wandeling of een schilderachtige rit. We geloven dat de bergen eerlijk eten verdienen — met liefde gemaakt, langzaam gekookt en royaal geserveerd.',
+    'story-p2':'Van onze legendarische huisgemaakte <strong>Arroz al Horno</strong> tot onze knapperige kippenpoten en worstjes van de houtskoolbarbecue — elk bord vertelt een verhaal van traditie en Spaanse warmte.',
+    'hl-label':'Onze Specialiteiten','hl-title':'Elke dag met liefde gemaakt',
+    'hl-desc':'Eenvoudige ingrediënten. Traditionele recepten. Bereid met vuur en passie — zoals het hoort.',
+    'hl1-desc':'Onze trots — een gouden, ovengegaarde rijstschotel, elke dag vers bereid met een traditioneel recept. Rijk, aromatisch en hartverwarmend.',
+    'hl2-title':'Kippenpoten van de Grill','hl2-desc':'Langzaam gegrild boven gloeiend houtskool tot het vel perfect knapperig is. Puur of in knoflooksaus.',
+    'hl3-title':'Mixed Grill','hl3-desc':'Een royaal bord gemengd gegrild vlees — lam, kip, worstjes — vers van het houtskoolvuur. Het ideale bergmaal.',
+    'hl4-title':'Huisgemaakte Desserts','hl4-desc':'De perfecte afsluiting. Onze taarten worden elke ochtend vers gebakken — zoet, royaal en vol Spaanse charme.',
+    'tag-sig':'⭐ Huissignatuur','tag-bbq':'🔥 Houtskool BBQ','tag-bbq2':'🔥 Houtskool BBQ','tag-home':'🏠 Huisgemaakt',
+    'menu-label':'Raciones / Helping / Ration','menu-title':'Ons Volledige Menu',
+    'menu-desc':'Alle gerechten worden vers bereid. Rijstgerechten worden geserveerd voor minimaal 2 personen.',
+    'cat-starters':'Voorgerechten','cat-meats':'Vlees','cat-fish':'Vis','cat-rice':'Rijstgerechten','cat-desserts':'Desserts',
+    'd-ensalada':'Huissalade','d-jamon':'Ham en kaas','d-verduras':'Gegrilde groenten',
+    'd-coci':'Traditionele Valenciaanse kikkererwtensoep','d-figatell':'Huisgemaakte gehaktballetjes',
+    'd-espencat':'Geroosterde paprika- en aubergineschotel','d-embutidos':'Gegrilde charcuterie selectie',
+    'd-embutidos-large':'groot: 12,00€','d-cordero':'Lamskoteletjes · gegrild','d-conejo':'Halve gegrilde konijn',
+    'd-pollo':'Gegrilde kip','d-parrilla':'Mixed grill schotel','d-conejoajillo':'Konijn in knoflooksaus',
+    'd-polloajillo':'Kip in knoflooksaus','d-sepia':'Gegrilde inktvis',
+    'd-bernia':'Bernia bergpaella','d-verdpaella':'Groentespaella','d-mixta':'Gemengde paella',
+    'd-arroz':'Ovengegaarde rijst · huisspecialiteit','d-fideua':'Eendenfideuà',
+    'd-tartas':'Huisgemaakte taarten — vraag naar de dagelijkse selectie',
+    'min2':'min. 2 pers.','min2b':'min. 2 pers.','min2c':'min. 2 pers.','min2d':'min. 2 pers.','min2e':'min. 2 pers.','min2f':'min. 2 pers.',
+    'menu-note':'Prijzen met — worden seizoensgebonden bijgewerkt. Vraag ons team naar de actuele prijzen en dagspecials.',
+    'bbq-label':'De Grill','bbq-title':'Alles van het houtskoolvuur',
+    'bbq-desc':'Wij steken de kolen elke ochtend aan. Geen shortcuts. Alleen vuur, rook en smaak.',
+    'bbq-chicken':'Kippenpoten','bbq-mixed':'Mixed Grill','bbq-sausages':'Worstjes','bbq-rabbit':'Konijn','bbq-sepia':'Inktvis',
+    'hours-label':'Openingstijden','hours-title':'Wanneer we er zijn',
+    'day-mon':'Maandag','day-tue':'Dinsdag','day-wed':'Woensdag','day-thu':'Donderdag','day-fri':'Vrijdag','day-sat':'Zaterdag','day-sun':'Zondag',
+    'closed':'Gesloten','closed2':'Gesloten',
+    'hours-note':'🏔 Openingstijden kunnen in de winter afwijken. Bel ons op feestdagen.',
+    'hours-cta-title':'Klaar voor een maaltijd in de bergen?',
+    'hours-cta-desc':'Na een wandeling door de pieken of een rit door de sierra staat uw tafel klaar bij Bon Vent. Ontspan, eet lekker en laat het landschap de rest doen.',
+    'btn-reserve2':'🗓 Reserveer uw Tafel',
+    'loc-label':'Vind Ons','loc-title':'In de bergen — elke kilometer waard','loc-how':'Hoe u ons vindt',
+    'info-addr-lbl':'Adres','info-addr':'CV-749, Km 11\'5 · 03727 Xaló, Alicante',
+    'info-hrs-lbl':'Openingstijden','info-hrs':'Wo–Vr 11:30–16:00/16:30 · Za–Zo 11:30–17:00',
+    'info-ph-lbl':'Telefoon','info-park-lbl':'Parkeren & Bereikbaarheid',
+    'info-park':'Gratis parkeren op het terrein. Bereikbaar via de bergweg — volg de borden vanuit het dorpscentrum.',
+    'btn-gbp':'Bekijk op Google Bedrijven','btn-res3':'Reserveer via Google',
+    'ft-tag':'Bar-Café & Restaurant · Bergrestaurant','ft-addr':'CV-749, Km 11\'5 · Xaló, Alicante · España',
+    'ft-hrs':'Wo–Vr 11:30 · Za–Zo 11:30–17:00','ft-copy':'© 2025 Bon Vent – Bar-Café & Restaurant. Alle rechten voorbehouden.',
+    'pillars-label':'Waarom Bon Vent','pillars-title':'De drie dingen waarin wij geloven',
+    'p1-title':'Lokale ingrediënten','p1-desc':'Verse producten van de Bernia-vallei — groenten, olijfolie en kruiden rechtstreeks van de boer. Wij weten waar onze ingrediënten vandaan komen.',
+    'p2-title':'Houtgestookte oven & houtskool','p2-desc':'Alles bereid op firewood of houtskool — arroz al horno, gegrild vlees, vis en meer. Langzaam gegaard op vuur, zoals het hoort.',
+    'p3-title':'Uitzicht & terrassen','p3-desc':'Dineer met het panorama van de sierra Bernia als achtergrond. Elke tafel is een beleving — binnen of buiten op het terras.',
+    'rev-label':'Google Reviews','rev-title':'Wat onze gasten zeggen','rev-google':'Google · Restaurant Guru 4.8','rev-read-all':'Alle reviews lezen op Google',
+  },
+  fr: {
+    'hero-badge':'Bar-Café & Restaurant · Cuisine de Montagne',
+    'hero-sub':'Savourez les saveurs de la montagne — une cuisine honnête, le feu de charbon et une vue à couper le souffle.',
+    'btn-reserve':'🗓 Réserver une Table','btn-menu':'🍽 Découvrir le Menu',
+    'story-label':'Notre Histoire','story-title':'Après la randonnée, place au festin',
+    'story-highlight':'"Un bon vent, une bonne table et de bonne compagnie — c\'est tout ce qu\'il faut en montagne."',
+    'story-p1':'Niché au cœur des montagnes, Bon Vent est l\'étape idéale après une longue randonnée ou une promenade panoramique. Nous croyons que la montagne mérite une cuisine honnête — préparée avec amour, mijotée lentement, servie généreusement.',
+    'story-p2':'De notre légendaire <strong>Arroz al Horno</strong> maison à nos grillades au charbon de bois et nos saucisses, chaque assiette raconte une histoire de tradition et de chaleur espagnole.',
+    'hl-label':'Nos Spécialités','hl-title':'Préparé avec amour, chaque jour',
+    'hl-desc':'Des ingrédients simples. Des recettes traditionnelles. Cuisinés avec feu et passion — comme il se doit.',
+    'hl1-desc':'Notre joyau — un riz doré cuit au four, préparé chaque jour selon une recette traditionnelle. Riche, parfumé et profondément satisfaisant.',
+    'hl2-title':'Poulet de la Grille','hl2-desc':'Grillé lentement sur des braises jusqu\'à la peau parfaitement croustillante. Nature ou à l\'ail.',
+    'hl3-title':'Parrilla Mix','hl3-desc':'Un généreux plateau de viandes grillées — agneau, poulet, saucisses — droit du feu de charbon. Le festin de montagne idéal.',
+    'hl4-title':'Desserts Maison','hl4-desc':'La touche finale parfaite. Nos gâteaux sont préparés frais chaque matin — sucrés, généreux et pleins d\'âme espagnole.',
+    'tag-sig':'⭐ Spécialité Maison','tag-bbq':'🔥 Barbecue au Charbon','tag-bbq2':'🔥 Barbecue au Charbon','tag-home':'🏠 Fait Maison',
+    'menu-label':'Raciones / Helping / Ration','menu-title':'Notre Menu Complet',
+    'menu-desc':'Tous les plats sont préparés frais. Les plats de riz sont servis pour un minimum de 2 personnes.',
+    'cat-starters':'Entrées','cat-meats':'Viandes','cat-fish':'Poisson','cat-rice':'Riz','cat-desserts':'Desserts',
+    'd-ensalada':'Salade maison','d-jamon':'Jambon et fromage','d-verduras':'Légumes grillés',
+    'd-coci':'Ragoût valencien de pois chiches','d-figatell':'Boulettes de porc maison',
+    'd-espencat':'Salade de poivrons et aubergines rôtis','d-embutidos':'Sélection de charcuterie grillée',
+    'd-embutidos-large':'grand: 12,00€','d-cordero':'Côtelettes d\'agneau · grillées','d-conejo':'Demi-lapin grillé',
+    'd-pollo':'Poulet grillé','d-parrilla':'Plateau mixte de grillades','d-conejoajillo':'Lapin à l\'ail',
+    'd-polloajillo':'Poulet à l\'ail','d-sepia':'Seiche grillée',
+    'd-bernia':'Paella montagne Bernia','d-verdpaella':'Paella aux légumes','d-mixta':'Paella mixte',
+    'd-arroz':'Riz au four · spécialité maison','d-fideua':'Fideuà de canard',
+    'd-tartas':'Gâteaux maison — demandez la sélection du jour',
+    'min2':'min. 2 pers.','min2b':'min. 2 pers.','min2c':'min. 2 pers.','min2d':'min. 2 pers.','min2e':'min. 2 pers.','min2f':'min. 2 pers.',
+    'menu-note':'Les prix marqués — sont mis à jour selon la saison. Demandez à notre équipe les prix du jour et les plats du jour.',
+    'bbq-label':'Le Grill','bbq-title':'Tout du feu de charbon de bois',
+    'bbq-desc':'Nous allumons les braises chaque matin. Pas de raccourcis. Juste le feu, la fumée et la saveur.',
+    'bbq-chicken':'Poulet','bbq-mixed':'Grillade Mixte','bbq-sausages':'Saucisses','bbq-rabbit':'Lapin','bbq-sepia':'Seiche',
+    'hours-label':'Horaires d\'Ouverture','hours-title':'Quand nous trouver',
+    'day-mon':'Lundi','day-tue':'Mardi','day-wed':'Mercredi','day-thu':'Jeudi','day-fri':'Vendredi','day-sat':'Samedi','day-sun':'Dimanche',
+    'closed':'Fermé','closed2':'Fermé',
+    'hours-note':'🏔 Les horaires peuvent varier en hiver. Appelez-nous avant les jours fériés.',
+    'hours-cta-title':'Prêt pour un repas en montagne ?',
+    'hours-cta-desc':'Après une randonnée dans les sommets ou une balade dans la sierra, Bon Vent vous accueille à table. Détendez-vous, mangez bien et laissez le paysage faire le reste.',
+    'btn-reserve2':'🗓 Réserver votre Table',
+    'loc-label':'Nous Trouver','loc-title':'En montagne — ça vaut le détour','loc-how':'Comment nous trouver',
+    'info-addr-lbl':'Adresse','info-addr':'CV-749, Km 11\'5 · 03727 Xaló, Alicante',
+    'info-hrs-lbl':'Horaires','info-hrs':'Mer–Ven 11h30–16h00/16h30 · Sam–Dim 11h30–17h00',
+    'info-ph-lbl':'Téléphone','info-park-lbl':'Parking & Accès',
+    'info-park':'Parking gratuit sur place. Accessible par route de montagne — suivre les panneaux depuis le centre du village.',
+    'btn-gbp':'Voir sur Google Business','btn-res3':'Réserver via Google',
+    'ft-tag':'Bar-Café & Restaurant · Cuisine de Montagne','ft-addr':'CV-749, Km 11\'5 · Xaló, Alicante · España',
+    'ft-hrs':'Mer–Ven 11h30 · Sam–Dim 11h30–17h00','ft-copy':'© 2025 Bon Vent – Bar-Café & Restaurant. Tous droits réservés.',
+    'pillars-label':'Pourquoi Bon Vent','pillars-title':'Les trois choses en lesquelles nous croyons',
+    'p1-title':'Ingrédients Locaux','p1-desc':"Des produits frais de la vallée de la Bernia — légumes, huile d'olive et herbes directement du producteur. Nous savons d'où viennent nos ingrédients.",
+    'p2-title':'Four à Bois & Charbon','p2-desc':'Tout est préparé au bois ou au charbon — arroz al horno, viandes grillées, poisson et plus. Cuit lentement, comme il se doit.',
+    'p3-title':'Vues & Terrasses','p3-desc':'Dînez avec la crête de la Sierra Bernia en toile de fond. Chaque table est une expérience — en salle ou sur la terrasse.',
+    'rev-label':'Avis Google','rev-title':'Ce que disent nos clients','rev-google':'Google · Restaurant Guru 4.8','rev-read-all':'Lire tous les avis sur Google',
+  },
+  es: {
+    'hero-badge':'Bar-Café & Restaurante · Cocina de Montaña',
+    'hero-sub':'Disfruta los sabores de la montaña — comida honesta, brasa de carbón y vistas que quitan el aliento.',
+    'btn-reserve':'🗓 Reservar una Mesa','btn-menu':'🍽 Ver el Menú',
+    'story-label':'Nuestra Historia','story-title':'Después de la excursión, empieza el festín',
+    'story-highlight':'"Buen viento, buena comida y buena compañía — eso es todo lo que necesitas en la montaña."',
+    'story-p1':'Enclavado en el corazón de las montañas, Bon Vent es la parada perfecta tras una larga caminata o un paseo por los picos. Creemos que la montaña merece comida honesta — hecha con amor, cocinada a fuego lento y servida con generosidad.',
+    'story-p2':'Desde nuestro legendario <strong>Arroz al Horno</strong> casero hasta nuestros muslitos de pollo y embutidos a la brasa, cada plato cuenta una historia de tradición y calidez española.',
+    'hl-label':'Nuestras Especialidades','hl-title':'Hecho con amor, cada día',
+    'hl-desc':'Ingredientes sencillos. Recetas tradicionales. Cocinados con fuego y pasión — como tiene que ser.',
+    'hl1-desc':'Nuestra joya de la corona — un arroz al horno dorado, preparado cada día con una receta de toda la vida. Rico, aromático e irresistible.',
+    'hl2-title':'Pollo de la Brasa','hl2-desc':'Asado lentamente sobre brasas de carbón hasta que la piel está perfectamente crujiente. Solo o al ajillo.',
+    'hl3-title':'Parrilla Mix','hl3-desc':'Una generosa bandeja de carnes a la brasa — cordero, pollo, embutidos — recién salidas del fuego. El festín de montaña ideal.',
+    'hl4-title':'Postres Caseros','hl4-desc':'El final perfecto. Nuestras tartas se elaboran frescas cada mañana — dulces, generosas y llenas de alma española.',
+    'tag-sig':'⭐ Especialidad de la Casa','tag-bbq':'🔥 Barbacoa de Carbón','tag-bbq2':'🔥 Barbacoa de Carbón','tag-home':'🏠 Casero',
+    'menu-label':'Raciones','menu-title':'Nuestro Menú Completo',
+    'menu-desc':'Todos los platos son frescos y caseros. Los arroces se sirven para un mínimo de 2 personas.',
+    'cat-starters':'Entrantes','cat-meats':'Carnes','cat-fish':'Pescado','cat-rice':'Arroces','cat-desserts':'Postres',
+    'd-ensalada':'Ensalada de la casa','d-jamon':'Jamón y queso','d-verduras':'Verduras a la plancha',
+    'd-coci':'Coci valenciano tradicional','d-figatell':'Figatell casero',
+    'd-espencat':'Espencat de pimientos y berenjenas','d-embutidos':'Selección de embutidos a la brasa',
+    'd-embutidos-large':'grande: 12,00€','d-cordero':'Chuletas de cordero · a la brasa','d-conejo':'Medio conejo a la brasa',
+    'd-pollo':'Pollo a la brasa','d-parrilla':'Bandeja mixta de parrilla','d-conejoajillo':'Conejo al ajillo',
+    'd-polloajillo':'Pollo al ajillo','d-sepia':'Sepia a la plancha',
+    'd-bernia':'Paella Bernia de montaña','d-verdpaella':'Paella de verduras','d-mixta':'Paella mixta',
+    'd-arroz':'Arroz al horno · especialidad de la casa','d-fideua':'Fideuà de pato',
+    'd-tartas':'Tartas caseras — pregunte por la selección del día',
+    'min2':'mín. 2 pers.','min2b':'mín. 2 pers.','min2c':'mín. 2 pers.','min2d':'mín. 2 pers.','min2e':'mín. 2 pers.','min2f':'mín. 2 pers.',
+    'menu-note':'Los precios con — se actualizan por temporada. Pregunte a nuestro equipo por los precios y platos del día.',
+    'bbq-label':'La Brasa','bbq-title':'Todo a la brasa de carbón',
+    'bbq-desc':'Encendemos las brasas cada mañana. Sin atajos. Solo fuego, humo y sabor.',
+    'bbq-chicken':'Pollo','bbq-mixed':'Parrillada Mixta','bbq-sausages':'Embutidos','bbq-rabbit':'Conejo','bbq-sepia':'Sepia',
+    'hours-label':'Horario','hours-title':'Cuándo encontrarnos',
+    'day-mon':'Lunes','day-tue':'Martes','day-wed':'Miércoles','day-thu':'Jueves','day-fri':'Viernes','day-sat':'Sábado','day-sun':'Domingo',
+    'closed':'Cerrado','closed2':'Cerrado',
+    'hours-note':'🏔 El horario puede variar en invierno. Llámanos antes de los días festivos.',
+    'hours-cta-title':'¿Listo para comer en la montaña?',
+    'hours-cta-desc':'Tras un paseo por los picos o una ruta por la sierra, Bon Vent es tu mesa en la montaña. Relájate, come bien y deja que el paisaje haga el resto.',
+    'btn-reserve2':'🗓 Reserva tu Mesa',
+    'loc-label':'Encuéntranos','loc-title':'En la montaña — y vale la pena llegar','loc-how':'Cómo encontrarnos',
+    'info-addr-lbl':'Dirección','info-addr':"CV-749, Km 11'5 · 03727 Xaló, Alicante",
+    'info-hrs-lbl':'Horario','info-hrs':'Mié–Vie 11:30–16:00/16:30 · Sáb–Dom 11:30–17:00',
+    'info-ph-lbl':'Teléfono','info-park-lbl':'Aparcamiento & Acceso',
+    'info-park':'Aparcamiento gratuito en el establecimiento. Accesible por carretera de montaña — seguir señales desde el centro del pueblo.',
+    'btn-gbp':'Ver en Google Business','btn-res3':'Reservar mesa por Google',
+    'ft-tag':'Bar-Café & Restaurante · Cocina de Montaña','ft-addr':"CV-749, Km 11'5 · Xaló, Alicante · España",
+    'ft-hrs':'Mié–Vie 11:30 · Sáb–Dom 11:30–17:00','ft-copy':'© 2025 Bon Vent – Bar-Café & Restaurante. Todos los derechos reservados.',
+    'pillars-label':'Por qué Bon Vent','pillars-title':'Las tres cosas en las que creemos',
+    'p1-title':'Ingredientes Locales','p1-desc':'Productos frescos del valle de la Bernia — verduras, aceite de oliva y hierbas directamente del agricultor. Sabemos de dónde vienen nuestros ingredientes.',
+    'p2-title':'Horno de Leña & Carbón','p2-desc':'Todo se prepara a leña o carbón — arroz al horno, carnes a la brasa, pescado y más. Cocinado a fuego lento, como debe ser.',
+    'p3-title':'Vistas & Terrazas','p3-desc':'Cena con el panorama de la sierra Bernia como telón de fondo. Cada mesa es una experiencia — tanto en interior como en la terraza.',
+    'rev-label':'Reseñas de Google','rev-title':'Lo que dicen nuestros clientes','rev-google':'Google · Restaurant Guru 4.8','rev-read-all':'Leer todas las reseñas en Google',
+  },
+  de: {
+    'hero-badge':'Bar-Café & Restaurant · Bergküche',
+    'hero-sub':'Genießen Sie die Aromen der Berge — ehrliches Essen, Holzkohlefeuer und ein Blick, der den Atem verschlägt.',
+    'btn-reserve':'🗓 Tisch Reservieren','btn-menu':'🍽 Menü Entdecken',
+    'story-label':'Unsere Geschichte','story-title':'Nach der Wanderung beginnt das Fest',
+    'story-highlight':'"Guter Wind, gutes Essen und gute Gesellschaft — mehr braucht man in den Bergen nicht."',
+    'story-p1':'Im Herzen der Berge gelegen, ist Bon Vent der perfekte Stopp nach einer langen Wanderung oder einer Panoramafahrt durch die Gipfel. Wir glauben, dass die Berge ehrliches Essen verdienen — mit Liebe gemacht, langsam gekocht und großzügig serviert.',
+    'story-p2':'Von unserem legendären hausgemachten <strong>Arroz al Horno</strong> bis zu unseren Hähnchenschenkeln und Würstchen vom Holzkohlegrill — jeder Teller erzählt eine Geschichte von Tradition und spanischer Herzlichkeit.',
+    'hl-label':'Unsere Spezialitäten','hl-title':'Mit Liebe gemacht, jeden Tag',
+    'hl-desc':'Einfache Zutaten. Traditionelle Rezepte. Mit Feuer und Leidenschaft gekocht — so wie es sein soll.',
+    'hl1-desc':'Unser Kronjuwel — ein goldener, ofengebackener Reisauflauf, täglich frisch nach einem traditionellen Rezept. Reichhaltig, aromatisch und zutiefst befriedigend.',
+    'hl2-title':'Hähnchen vom Grill','hl2-desc':'Langsam über Holzkohle gegrillt bis die Haut perfekt knusprig ist. Pur oder in Knoblauchsauce.',
+    'hl3-title':'Parrilla Mix','hl3-desc':'Eine großzügige Platte gemischter Grillspezialitäten — Lamm, Hähnchen, Würstchen — frisch vom Holzkohlefeuer.',
+    'hl4-title':'Hausgemachte Desserts','hl4-desc':'Der perfekte Abschluss. Unsere Kuchen werden jeden Morgen frisch gebacken — süß, großzügig und voller spanischer Seele.',
+    'tag-sig':'⭐ Hausspezialität','tag-bbq':'🔥 Holzkohle-Grill','tag-bbq2':'🔥 Holzkohle-Grill','tag-home':'🏠 Hausgemacht',
+    'menu-label':'Raciones / Helping / Ration','menu-title':'Unsere Vollständige Speisekarte',
+    'menu-desc':'Alle Gerichte werden frisch zubereitet. Reisgerichte werden für mindestens 2 Personen serviert.',
+    'cat-starters':'Vorspeisen','cat-meats':'Fleisch','cat-fish':'Fisch','cat-rice':'Reisgerichte','cat-desserts':'Desserts',
+    'd-ensalada':'Haussalat','d-jamon':'Schinken und Käse','d-verduras':'Gegrilltes Gemüse',
+    'd-coci':'Traditioneller valencianischer Kichererbseneintopf','d-figatell':'Hausgemachte Hackfleischbällchen',
+    'd-espencat':'Gegrillter Paprika- und Auberginensalat','d-embutidos':'Gemischte Grillwurst-Auswahl',
+    'd-embutidos-large':'groß: 12,00€','d-cordero':'Lammkoteletts · gegrillt','d-conejo':'Halbes gegrilltes Kaninchen',
+    'd-pollo':'Gegrilltes Hähnchen','d-parrilla':'Gemischte Grillplatte','d-conejoajillo':'Kaninchen in Knoblauchsauce',
+    'd-polloajillo':'Hähnchen in Knoblauchsauce','d-sepia':'Gegrillter Tintenfisch',
+    'd-bernia':'Bernia Bergpaella','d-verdpaella':'Gemüsepaella','d-mixta':'Gemischte Paella',
+    'd-arroz':'Ofengebackener Reis · Hausspezialität','d-fideua':'Enten-Fideuà',
+    'd-tartas':'Hausgemachte Kuchen — fragen Sie nach der heutigen Auswahl',
+    'min2':'min. 2 Pers.','min2b':'min. 2 Pers.','min2c':'min. 2 Pers.','min2d':'min. 2 Pers.','min2e':'min. 2 Pers.','min2f':'min. 2 Pers.',
+    'menu-note':'Preise mit — werden saisonal aktualisiert. Fragen Sie unser Team nach den aktuellen Preisen und Tagesgerichten.',
+    'bbq-label':'Der Grill','bbq-title':'Alles vom Holzkohlefeuer',
+    'bbq-desc':'Wir zünden die Kohlen jeden Morgen an. Keine Abkürzungen. Nur Feuer, Rauch und Geschmack.',
+    'bbq-chicken':'Hähnchen','bbq-mixed':'Gemischter Grill','bbq-sausages':'Würstchen','bbq-rabbit':'Kaninchen','bbq-sepia':'Tintenfisch',
+    'hours-label':'Öffnungszeiten','hours-title':'Wann Sie uns finden',
+    'day-mon':'Montag','day-tue':'Dienstag','day-wed':'Mittwoch','day-thu':'Donnerstag','day-fri':'Freitag','day-sat':'Samstag','day-sun':'Sonntag',
+    'closed':'Geschlossen','closed2':'Geschlossen',
+    'hours-note':'🏔 Die Öffnungszeiten können im Winter abweichen. Rufen Sie uns an Feiertagen bitte vorher an.',
+    'hours-cta-title':'Bereit für ein Bergessen?',
+    'hours-cta-desc':'Nach einer Wanderung durch die Gipfel oder einer Fahrt durch die Sierra wartet Ihr Tisch bei Bon Vent. Entspannen Sie, essen Sie gut und lassen Sie die Landschaft den Rest tun.',
+    'btn-reserve2':'🗓 Ihren Tisch Reservieren',
+    'loc-label':'Uns Finden','loc-title':'In den Bergen — jeden Kilometer wert','loc-how':'Wie Sie uns finden',
+    'info-addr-lbl':'Adresse','info-addr':"CV-749, Km 11'5 · 03727 Xaló, Alicante",
+    'info-hrs-lbl':'Öffnungszeiten','info-hrs':'Mi–Fr 11:30–16:00/16:30 · Sa–So 11:30–17:00',
+    'info-ph-lbl':'Telefon','info-park-lbl':'Parken & Anreise',
+    'info-park':'Kostenlose Parkplätze auf dem Gelände. Erreichbar über die Bergstraße — Schilder ab dem Ortszentrum folgen.',
+    'btn-gbp':'Auf Google Business ansehen','btn-res3':'Tisch via Google reservieren',
+    'ft-tag':'Bar-Café & Restaurant · Bergküche','ft-addr':"CV-749, Km 11'5 · Xaló, Alicante · España",
+    'ft-hrs':'Mi–Fr 11:30 · Sa–So 11:30–17:00','ft-copy':'© 2025 Bon Vent – Bar-Café & Restaurant. Alle Rechte vorbehalten.',
+    'pillars-label':'Warum Bon Vent','pillars-title':'Die drei Dinge, an die wir glauben',
+    'p1-title':'Lokale Zutaten','p1-desc':'Frische Produkte aus dem Bernia-Tal — Gemüse, Olivenöl und Kräuter direkt vom Bauern. Wir wissen, woher unsere Zutaten kommen.',
+    'p2-title':'Holzofen & Holzkohle','p2-desc':'Alles wird im Holzofen oder über Holzkohle zubereitet — Arroz al Horno, gegrilltes Fleisch, Fisch und mehr. Langsam gegart, wie es sein soll.',
+    'p3-title':'Aussicht & Terrassen','p3-desc':'Speisen Sie mit dem Panorama des Sierra-Bernia-Kamms als Kulisse. Jeder Tisch ist ein Erlebnis — drinnen oder auf der Terrasse.',
+    'rev-label':'Google Bewertungen','rev-title':'Was unsere Gäste sagen','rev-google':'Google · Restaurant Guru 4.8','rev-read-all':'Alle Bewertungen auf Google lesen',
+  }
+};
+
+function setLang(lang) {
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    if (i18n[lang] && i18n[lang][key] !== undefined) {
+      el.innerHTML = i18n[lang][key];
+    }
+  });
+  document.querySelectorAll('.lang-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.textContent === lang.toUpperCase());
+  });
+  document.documentElement.lang = lang;
+  localStorage.setItem('bv-lang', lang);
+}
+
+const savedLang = localStorage.getItem('bv-lang') || 'en';
+setLang(savedLang);
+
+// Scroll fade-in
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.12 });
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
